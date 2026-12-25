@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karakterimiz: Akıllı Çilek</title>
+<style>
+  :root { --ink:#1c1f2e; --green:#00bf63; --paper:#f7f8f5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, Arial, sans-serif; background:var(--paper); color:var(--ink); }
+  .hero { position:relative; width:100%; max-width:520px; margin:0 auto; aspect-ratio:1/1; overflow:hidden; background:#fff; }
+  .hero img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero .fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+                    font-size:90px; background:linear-gradient(135deg,#d8f3e4,#00bf63); }
+  .wrap { max-width:520px; margin:0 auto; padding:22px 20px 60px; }
+  h1 { font-size:26px; margin:0 0 18px; line-height:1.25; }
+  p { font-size:16px; line-height:1.6; margin:0 0 16px; }
+  h2 { font-size:15px; letter-spacing:.12em; text-transform:uppercase; color:#5b7a6e; margin:34px 0 6px; }
+  .item { border:1px solid #e3e9e2; border-radius:16px; background:#fff; margin:10px 0; overflow:hidden; }
+  .q { display:flex; justify-content:space-between; align-items:center; gap:12px; cursor:pointer;
+       padding:16px 18px; font-size:16px; font-weight:600; }
+  .q span.arrow { transition:.2s; color:#00bf63; font-size:20px; }
+  .a { max-height:0; overflow:hidden; transition:max-height .25s ease; }
+  .a p { padding:0 18px 16px; margin:0; font-size:15px; color:#415a50; }
+  .item.open .a { max-height:260px; }
+  .item.open .q span.arrow { transform:rotate(180deg); }
+  .qr { text-align:center; margin-top:36px; background:#fff; border:1px solid #e3e9e2; border-radius:20px; padding:20px; }
+  .qr img { width:220px; height:220px; }
+  .qr p { font-size:13px; color:#5b7a6e; margin:12px 0 0; }
+  .foot { text-align:center; font-size:12px; color:#8aa197; margin-top:30px; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <img src="akilli-cilek.png" alt="Akıllı Çilek">
+  </div>
+
+  <div class="wrap">
+    <h1>Karakterimiz: Akıllı Çilek</h1>
+    <p>Merhaba! Ben bu seranın en dikkat çeken üyesiyim. Evet, bir çileğim. Ama sıradan bir çilek değilim.</p>
+    <p>Yaşadığım ortamı teknoloji sayesinde kontrol altında tutuyoruz. Toprağın nemi takip ediliyor, ihtiyaç duyduğunda sulama sistemi devreye giriyor.</p>
+    <p>Kısacası, burada büyümek biraz daha akıllıca.</p>
+
+    <h2>Bana sorabileceklerin</h2>
+
+    <div class="item"><div class="q">Toprağın kuruluğunu nasıl anlıyorsun?<span class="arrow">⌄</span></div>
+      <div class="a"><p>Benim yerime toprak nem sensörü ölçüyor. Toprak nem seviyesi düşünce sulama sistemi devreye giriyor.</p></div></div>
+
+    <div class="item"><div class="q">Her zaman sulanmaya ihtiyacın var mı?<span class="arrow">⌄</span></div>
+      <div class="a"><p>Her zaman değil! Toprak nemi ölçülüyor, sadece gerçekten susuz kaldığımda sulama yapılıyor.</p></div></div>
+
+    <div class="item"><div class="q">Bu sera neden akıllı?<span class="arrow">⌄</span></div>
+      <div class="a"><p>Çünkü sensörler, LED ışıklar, su pompası ve telefon uygulaması birbirine bağlı. Kararı sensörler veriyor, telefon uygulaması da kontrol ediyor.</p></div></div>
+
+    <div class="item"><div class="q">Sence geleceğin nasıl olacak?<span class="arrow">⌄</span></div>
+      <div class="a"><p>Daha büyük, daha çok çilek ve her gün biraz daha akıllı. Su tasarrufu ile büyüyorum.</p></div></div>
+
+    <div class="item"><div class="q">Seni kim yaptı?<span class="arrow">⌄</span></div>
+      <div class="a"><p>Mekanik Baykuşlar: Kemal, Serdar ve Kayra. Arduino kodunu ve Android uygulamasını birlikte yaptılar.</p></div></div>
+
+    <div class="qr">
+      <img src="akilli-cilek-qr.png" alt="Akıllı Çilek barkodu">
+      <p>Barkodu telefon kamerasıyla okut.</p>
+    </div>
+
+    <div class="foot">Akıllı Sera Projesi · Android uygulaması + Arduino · MQTT</div>
+  </div>
+
+<script>
+  document.querySelectorAll('.q').forEach(function(q){
+    q.addEventListener('click', function(){
+      q.parentElement.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>
